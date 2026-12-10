@@ -2,11 +2,11 @@
  * The financial-statement grid shared by Income Statement, Performance
  * Metrics, Balance Sheet and KPIs: the row-label column, historical periods,
  * the brand period rule, a run of projection columns (each `ColumnHeader` tagged
- * "Projection" through its `label`) and a trailing group (LTM / NTM, or As Of)
+ * "Projections" through the first projection column's `label`) and a trailing group (LTM / NTM, or As Of)
  * that follows the last projection directly, with no gutter between them.
  *
  * Built on `DataGrid` + `Row` with the grid-pattern cells directly inside;
- * There is no group row: a period's kind ("Projection", "LTM", "NTM", "As Of")
+ * There is no group row: a period's kind ("Projections", "LTM", "NTM", "As Of")
  * is the `ColumnHeader` label tag, and a column menu sits in its `actions`. The tracks are passed
  * explicitly (`columns`) only because the period rule is a track of its own —
  * derived from the header it would get a `1fr` share. Value columns keep the header-sized `minmax(max-content, 1fr)` track.
@@ -106,7 +106,7 @@ export function FinancialGrid({ title, titleAction, columns, rows, label, menu }
     if (s.kind === 'rule') return <GridColumnDivider key={k} type="period" />;
     const c = s.col;
     return (
-      <ColumnHeader tone="subtle" key={k} numeric mark={c.zone === 'proj' ? true : c.zone === 'trail' ? (c.key === 'ntm' ? 'positive' : 'warning') : undefined} label={c.tag} actions={c.actions} input={c.editableDate} icon={c.editableDate ? <icons.CalendarToday /> : undefined} selected={c.selected} data-col={c.key}>
+      <ColumnHeader tone="subtle" key={k} numeric mark={c.zone === 'proj' ? true : c.zone === 'trail' ? (c.key === 'ntm' ? 'positive' : 'warning') : undefined} label={c.zone === 'proj' && columns[s.i - 1]?.zone === 'proj' ? undefined : c.tag} actions={c.actions} input={c.editableDate} icon={c.editableDate ? <icons.CalendarToday /> : undefined} selected={c.selected} data-col={c.key}>
         {c.label}
         {c.footnote && <Footnote>[{c.footnote}]</Footnote>}
       </ColumnHeader>
@@ -150,10 +150,10 @@ export function FinancialGrid({ title, titleAction, columns, rows, label, menu }
 export const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 export const fy = (y: number, zone: GridColumn['zone']): GridColumn => ({
-  key: `fy${y}`, label: `FY ${y}`, zone, tag: zone === 'proj' ? 'Projection' : undefined,
+  key: `fy${y}`, label: `FY ${y}`, zone, tag: zone === 'proj' ? 'Projections' : undefined,
 });
 
 /** A period column dated at the fiscal year end (`MM/DD`), as the Balance Sheet shows it. */
 export const yearEnd = (y: number, zone: GridColumn['zone'], monthDay: string): GridColumn => ({
-  key: `ye${y}`, label: `${monthDay}/${y}`, zone, tag: zone === 'proj' ? 'Projection' : undefined,
+  key: `ye${y}`, label: `${monthDay}/${y}`, zone, tag: zone === 'proj' ? 'Projections' : undefined,
 });

@@ -236,7 +236,7 @@ export const InCellControl = forwardRef<HTMLButtonElement, InCellControlProps>(f
           {value}
           {type === 'currency' && <Icon size="xs" tone="inherit" className={cx(open && 'scalar-rotate-180')}><ChevronDown /></Icon>}
         </span>
-        {type === 'select' && <Icon size="xs" tone="inherit" className={cx(open && 'scalar-rotate-180')}><ChevronDown /></Icon>}
+        {type === 'select' && <Icon size="s" tone="inherit" className={cx(open && 'scalar-rotate-180')}><ChevronDown /></Icon>}
         {type === 'date' && <Icon size="s" tone="inherit"><Calendar /></Icon>}
         {state === 'error' && errorMessage && <VisuallyHidden id={errorId}>{errorMessage}</VisuallyHidden>}
         {missing && <VisuallyHidden id={missingId}>{missingLabel}</VisuallyHidden>}

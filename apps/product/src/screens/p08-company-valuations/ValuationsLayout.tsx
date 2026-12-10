@@ -74,6 +74,8 @@ export interface ValuationsLayoutProps {
   onSave?: () => void;
   /** Extra Tier 3 controls between the currency selector and Save (e.g. a switch). */
   toolbarExtra?: ReactNode;
+  /** The page's add action (a SplitButton), between the filter icon and Save. */
+  toolbarAdd?: ReactNode;
   /** Shown beside Save (P9). */
   saveState?: SaveStateValue;
   overlay?: ReactNode;
@@ -81,7 +83,7 @@ export interface ValuationsLayoutProps {
 }
 
 export function ValuationsLayout({
-  company, tab, overviewHref, approachMenuOpen = false, onApproachMenuChange, errorTab, onSave, saveState, overlay, toolbarExtra, children,
+  company, tab, overviewHref, approachMenuOpen = false, onApproachMenuChange, errorTab, onSave, saveState, overlay, toolbarExtra, toolbarAdd, children,
 }: ValuationsLayoutProps) {
   const [values, setValues] = useState(false);
   const [dates, setDates] = useState(false);
@@ -188,6 +190,7 @@ export function ValuationsLayout({
           <ToolbarCurrency />
           {toolbarExtra}
           <ToolbarTableTools />
+          {toolbarAdd}
           <ToolbarSave onClick={onSave} state={saveState} />
           <ToolbarKebab />
         </>

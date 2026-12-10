@@ -260,7 +260,7 @@ export const NAV_FRAME = [
 export const navGroups = [
   { label: '', span: 1 },
   { label: 'Previous', span: 3 },
-  { label: 'SD', span: 9 },
+  { label: 'Secondary', span: 9 },
   { label: 'Public Comp', span: 3 },
 ];
 

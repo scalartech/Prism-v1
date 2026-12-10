@@ -54,9 +54,11 @@ export function Approach({ params, approach: key }: ScreenProps & { approach: Ap
 }
 
 /** Tier 1–3 chrome plus the approach heading. Pass `ed` to wire the Tertiary Menu Save and the unsaved-changes guard. */
-function ApproachFrame({ company, tab, ed, children }: {
+function ApproachFrame({ company, tab, ed, bare, children }: {
   company: Company;
   tab: ApproachKey;
+  /** No heading or version line above the content: the table starts the page. */
+  bare?: boolean;
   ed?: { save: () => boolean; dirty: boolean; guard: { dialog: ReactElement } };
   children: ReactNode;
 }) {
@@ -70,10 +72,14 @@ function ApproachFrame({ company, tab, ed, children }: {
       overlay={ed?.guard.dialog}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: space.l }}>
-        <Heading level={1} step="m">{APPROACH_TITLES[tab]}</Heading>
-        <Text step="s" tone="secondary">
-          {`${v.valuation?.name ?? 'No valuation version'} · measurement ${usFromIso(v.measurement.date)} · market date ${usFromIso(v.measurement.marketDate)}`}
-        </Text>
+        {!bare && (
+          <>
+            <Heading level={1} step="m">{APPROACH_TITLES[tab]}</Heading>
+            <Text step="s" tone="secondary">
+              {`${v.valuation?.name ?? 'No valuation version'} · measurement ${usFromIso(v.measurement.date)} · market date ${usFromIso(v.measurement.marketDate)}`}
+            </Text>
+          </>
+        )}
         {children}
       </div>
     </ValuationsLayout>
@@ -92,8 +98,7 @@ function ExternalValuation({ company }: { company: Company }) {
   const ed = useEditor<External>(() => ({ source: '', date: '' }), { readOnly });
   const set = (patch: Partial<External>) => ed.update((cur) => ({ ...cur, ...patch }));
   return (
-    <ApproachFrame company={company} tab="external-valuation" ed={ed}>
-      <Text step="m">An appraisal prepared outside Scalar. Every figure here is entered by the analyst and keeps its source.</Text>
+    <ApproachFrame company={company} tab="external-valuation" ed={ed} bare>
       <DataGrid entry label="External valuation" style={{ width: '50%' }} head={<><ColumnHeader tone="subtle" grow={2}>Input</ColumnHeader><ColumnHeader tone="subtle" numeric>Value</ColumnHeader></>}>
         <Row aria-label="Source"><RowLabelCell>Source (appraiser or document)</RowLabelCell>
           <EditCell label="Source" value={ed.data.source} onCommit={(t) => set({ source: t })} readOnly={readOnly} /></Row>
@@ -119,8 +124,7 @@ function SpecifiedShareValue({ company }: { company: Company }) {
   const securities = securitiesFor(company, capTable.scenario);
   const ed = useEditor<Record<string, number | undefined>>(() => ({}), { readOnly });
   return (
-    <ApproachFrame company={company} tab="specified-share-value" ed={ed}>
-      <Text step="m">{`The analyst specifies a price per share for each series of ${capTable.name}. Share counts come from that Cap Table version.`}</Text>
+    <ApproachFrame company={company} tab="specified-share-value" ed={ed} bare>
       <DataGrid entry
         label="Specified share values"
         style={{ width: '70%' }}

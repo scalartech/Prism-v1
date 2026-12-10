@@ -83,7 +83,7 @@ export const ColumnHeader = forwardRef<HTMLDivElement, ColumnHeaderProps>(functi
   const sortable = Boolean(onSortChange);
   const dir = sort === 'asc' || sort === 'ascending' ? 'asc' : sort === 'desc' || sort === 'descending' ? 'desc' : null;
   const sortIcon = (
-    <Icon size="xs" tone="inherit">
+    <Icon size="xs" tone="inherit" className={cx('scalar-column-header__sort-icon', !dir && 'scalar-column-header__sort-icon--idle')}>
       {dir === 'asc' ? <ArrowUp /> : dir === 'desc' ? <ArrowDown /> : <Sort />}
     </Icon>
   );

@@ -19,7 +19,6 @@ import { CreateViewModal, WATERFALL_DOCK, waterfallDockPanels } from '../p04-wat
 import { useScenario } from '../p04-waterfalls/useScenario.js';
 import { ConnectionBanner } from '../../shell/ConnectionBanner.js';
 import { useDismiss } from '../p04-waterfalls/useDismiss.js';
-import { BreakpointModeNote } from '../../shell/BreakpointModeNote.js';
 
 export function CompanyWaterfall({ state, params }: ScreenProps) {
   const company = companyById(params.companyId);
@@ -88,7 +87,6 @@ export function CompanyWaterfall({ state, params }: ScreenProps) {
       }
     >
       {(fromBackend || error?.kind === 'unavailable') && <ConnectionBanner hasData={fromBackend} />}
-      <BreakpointModeNote company={company} />
       <div style={{ display: 'flex', gap: space.m }}>
         <ScenarioGrid
           key={view}

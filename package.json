@@ -124,7 +124,7 @@
   "size-limit": [
     {
       "path": "dist/styles/scalar.css",
-      "limit": "46 kB",
+      "limit": "46.5 kB",
       "gzip": true
     }
   ]

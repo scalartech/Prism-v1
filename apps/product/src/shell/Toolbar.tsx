@@ -3,7 +3,7 @@
  * navigation file draws them: AI tool, currency, fit to screen, filter, then
  * the page's primary action. Screens compose the ones they need.
  */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AITool, Button, ButtonIcon, CurrencySelector, Icon, SaveState, WORLD_CURRENCIES, icons, space, type CurrencyDisplayUnit, type SaveStateValue } from '@scalar/design-system';
 import { setDisplayCurrency, setDisplayUnit, useDisplayCurrency, useDisplayUnit } from './displayUnit.js';
 
@@ -63,11 +63,23 @@ export function ToolbarAddColumn({ label = 'Add Column', onClick, open = false, 
 }
 
 /** Fit to screen and column filter — the two table tools. */
-export function ToolbarTableTools() {
+export function ToolbarTableTools({ filtered, onFilteredChange }: { filtered?: boolean; onFilteredChange?: (on: boolean) => void } = {}) {
+  // A filter that is on shows it: brand-tinted icon and a dot, and the name says so. Uncontrolled in the prototype (a click toggles it).
+  const [own, setOwn] = useState(false);
+  const on = filtered ?? own;
+  const toggle = () => { setOwn(!on); onFilteredChange?.(!on); };
   return (
     <>
       <ButtonIcon variant="tertiary" size="xs" label="Fit to screen" icon={<Icon size="s" tone="secondary"><icons.FitScreen /></Icon>} />
-      <ButtonIcon variant="tertiary" size="xs" label="Filter" icon={<Icon size="s" tone="secondary"><icons.FilterList /></Icon>} />
+      <ButtonIcon
+        variant="tertiary" size="xs" label={on ? 'Filter (filters applied)' : 'Filter'} aria-pressed={on} onClick={toggle}
+        icon={(
+          <span style={{ position: 'relative', display: 'inline-flex' }}>
+            <Icon size="s" tone={on ? 'brand' : 'secondary'}><icons.FilterList /></Icon>
+            {on && <span className="scalar-toolbar-filter-dot" aria-hidden="true" />}
+          </span>
+        )}
+      />
     </>
   );
 }

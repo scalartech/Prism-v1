@@ -4128,3 +4128,28 @@ button.scalar-step-assign__step:focus-visible { outline: 2px solid var(--color-s
 .scalar-cell--missing { position: relative; background: var(--color-bg-brand-subtle); }
 .scalar-cell--missing::after { content: ''; position: absolute; inset: 2px; border: 1px dashed var(--color-stroke-brand); border-radius: var(--radius-xs); pointer-events: none; }
 .scalar-cell--missing > .scalar-incell:not(.scalar-incell--open, .scalar-incell--error, :hover) { background-color: transparent; }
+
+/* Idle sort icon: hover, focus or sorted only; width stays reserved. */
+.scalar-column-header__sort-icon--idle { opacity: 0; }
+.scalar-column-header--sortable:hover .scalar-column-header__sort-icon--idle,
+.scalar-column-header__sort-button:focus-visible .scalar-column-header__sort-icon--idle { opacity: 1; }
+
+.scalar-grid--reading .scalar-grid__head > .scalar-column-header--numeric { justify-content: flex-end; text-align: right; }
+.scalar-grid--entry .scalar-column-header--mark-warning .scalar-column-header__tag { background: var(--color-chart-series-6); }
+.scalar-grid--entry .scalar-column-header--mark-positive .scalar-column-header__tag { background: var(--color-stroke-positive); }
+.scalar-grid--entry .scalar-column-header__tag { font-weight: var(--font-weight-semi-bold); }
+
+.scalar-grid--entry .scalar-value-cell:has(.scalar-inline-edit) { padding: 0; }
+.scalar-grid--entry .scalar-inline-edit--editing { outline-offset: -2px; }
+.scalar-grid--entry .scalar-value-cell .scalar-inline-edit { flex: 1 1 auto; align-self: stretch; justify-content: flex-end; text-align: right; padding: 0 var(--grid-icon-space) 0 var(--space-s); border-radius: 0; width: 100%; box-sizing: border-box; min-width: 0; }
+.scalar-grid--entry .scalar-value-cell .scalar-inline-edit__pencil { display: none; }
+.scalar-grid--entry .scalar-value-cell--editable .scalar-inline-edit--placeholder { color: var(--color-text-link); }
+.scalar-toolbar-filter-dot { position: absolute; top: var(--space-2xs); right: var(--space-2xs); width: var(--space-s); height: var(--space-s); border-radius: var(--radius-full); background: var(--color-bg-brand); }
+/* Every table: figures and numeric headers end one icon-width in from the cell edge (the in-cell control icon's slot), so a column
+ * reads straight whether or not it holds a dropdown, a date or a sort arrow. */
+.scalar-grid { --grid-icon-space: calc(var(--space-s) + var(--space-xs) + var(--size-icon-s)); }
+.scalar-grid .scalar-row > :is(.scalar-value-cell, .scalar-cell--numeric):not(:has(.scalar-status, .scalar-task-pill, .scalar-chip, .scalar-inline-edit)),
+.scalar-grid .scalar-grid__head > .scalar-column-header--numeric:not(.scalar-column-header--sortable) { padding-right: var(--grid-icon-space); }
+.scalar-grid .scalar-grid__head > .scalar-column-header--numeric.scalar-column-header--sortable { padding-right: var(--space-m); }
+.scalar-grid--entry .scalar-grid__head > .scalar-column-header--mark-series-1 { border-top-color: var(--color-chart-series-1); }
+.scalar-grid--entry .scalar-column-header--mark-series-1 .scalar-column-header__tag { background: var(--color-chart-series-1); }

@@ -7,7 +7,7 @@ Company Valuations is where a valuation analyst builds one valuation version of 
 
 Open it from the company's Secondary Menu → **Valuations**.
 
-Source code: `apps/product/src/screens/p08-company-valuations/`. The shared chrome is `ValuationsLayout.tsx`. Every grid is a `DataGrid` + `Row` (the Summary tables use `groupHead` for the column groups). Menus are anchored with `p07-company-cap-table/Anchor.tsx`.
+Source code: `apps/product/src/screens/p08-company-valuations/`. The shared chrome is `ValuationsLayout.tsx`. Every grid is a `DataGrid` + `Row` (the Summary tables group columns with `ColumnHeader mark` + `label`, not a group-header row). Menus are anchored with `p07-company-cap-table/Anchor.tsx`.
 
 **Data.** `data.ts` keys every figure off the company record. ABC Co gets the frame figures verbatim. For any other company:
 - Summary money is scaled by `equityValue ÷ $56.9M`.
@@ -29,11 +29,11 @@ A new version has neither part yet, so the default state shows two empty states.
 | default | [Valuations — Summary (empty states)](https://www.figma.com/design/cZktZhD0ssL5lRVOvSqmOV/Scalar-full-product?node-id=11-24301) | 11:24301 | `#/companies/abc-co/valuations/summary?state=default` |
 | populated | [Valuations — Summary](https://www.figma.com/design/cZktZhD0ssL5lRVOvSqmOV/Scalar-full-product?node-id=16-10558) (1247 px tall) | 16:10558 | `#/companies/abc-co/valuations/summary?state=populated` |
 
-Components used: ValuationsLayout (CompanyLayout, TertiaryMenuItem, ButtonIcon with `icons.AttachMoney` / `HourglassEmpty` / `FitScreen` / `FilterList` / `MoreVert` / `Add`, InformationLabel, Selector, ModalStatus, AITool, CurrencySelector, SplitButton, ContextMenu, MenuItem), Card, EmptyState (`icons.Error`), Button, DataGrid (`groupHead`), Row, ColumnGroupHeader, AddColumn (ColumnHeader kind="action-button", `open`), ColumnHeader, GridColumnDivider, RowLabelCell, GridValueCell.
+Components used: ValuationsLayout (CompanyLayout, TertiaryMenuItem, ButtonIcon with `icons.AttachMoney` / `HourglassEmpty` / `FitScreen` / `FilterList` / `MoreVert` / `Add`, InformationLabel, Selector, ModalStatus, AITool, CurrencySelector, SplitButton, ContextMenu, MenuItem), Card, EmptyState (`icons.Error`), Button, DataGrid, Row, SplitButton, ContextMenu, MenuItem, ColumnHeader, GridColumnDivider, RowLabelCell, GridValueCell.
 
 Behaviour & rules:
 - Approach weights (50.0% / 50.0%) and scenario weighting (75.0% / 25.0%) are inputs (blue). OPM inputs (maturity 5, risk-free rate 4.38%, volatility source Specified, volatility 50.0%) are inputs too. Everything else is calculated. Weighted Enterprise Value and Total are total rows.
-- Column groups: *Approaches* (Enterprise Value, Equity Value) | pinned divider | *Allocation Scenarios* (Waterfall, OPM), followed by **Add Allocation Scenario**, which opens the Add approach menu. As in Figma, the weighted results sit in the OPM column.
+- Column groups (a coloured top rule and a tag on the group's first column): *Approaches* (Enterprise Value, Equity Value) | pinned divider | *Allocation Scenarios* (Waterfall, OPM), **Add Allocation Scenario** is a split button in the Tertiary Menu, between the filter icon and Save (not a table column); its main button opens the Add approach menu. As in Figma, the weighted results sit in the OPM column.
 - Empty states: "The Valuation has no approaches" and "The Equity Allocation has no scenarios". Each carries an action button (the frame has none, but the contract requires `no-data` to offer the filling action).
 
 ### Valuation Conclusions — `/companies/:companyId/valuations/conclusions`
