@@ -4151,3 +4151,5 @@ button.scalar-step-assign__step:focus-visible { outline: 2px solid var(--color-s
 .scalar-grid .scalar-row > :is(.scalar-value-cell, .scalar-cell--numeric):not(:has(.scalar-status, .scalar-task-pill, .scalar-chip, .scalar-inline-edit)),
 .scalar-grid .scalar-grid__head > .scalar-column-header--numeric:not(.scalar-column-header--sortable) { padding-right: var(--grid-icon-space); }
 .scalar-grid .scalar-grid__head > .scalar-column-header--numeric.scalar-column-header--sortable { padding-right: var(--space-m); }
+.scalar-grid--entry .scalar-grid__head > .scalar-column-header--mark-series-1 { border-top-color: var(--color-chart-series-1); }
+.scalar-grid--entry .scalar-column-header--mark-series-1 .scalar-column-header__tag { background: var(--color-chart-series-1); }

@@ -8,7 +8,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Button, Card, ColumnGroupHeader, DataGrid, EmptyState, GridColumnDivider, ColumnHeader,
+  Button, Card, DataGrid, EmptyState, GridColumnDivider, ColumnHeader,
   GridValueCell, Icon, Row, RowLabelCell, icons, space, type RowLabelType, type ValueKind,
 } from '@scalar/design-system';
 import type { ScreenProps } from '../../types.js';
@@ -82,24 +82,15 @@ export function Summary({ state, params }: ScreenProps) {
             label="Valuation summary"
             columns={['minmax(max-content, 2fr)', V, V, 'auto', V, V, 'max-content']}
             style={{ width: '80%' }}
-            groupHead={
-              <>
-                <ColumnHeader tone="subtle">Valuation Summary</ColumnHeader>
-                <ColumnGroupHeader span={2}>Approaches</ColumnGroupHeader>
-                <GridColumnDivider type="pinned" />
-                <ColumnGroupHeader span={2} styleVariant="emphasis">Allocation Scenarios</ColumnGroupHeader>
-                <AddColumn label="Add Allocation Scenario" onClick={openMenu} open={menuOpen} popup="menu" />
-              </>
-            }
             head={
               <>
-                <ColumnHeader tone="subtle">{''}</ColumnHeader>
-                <ColumnHeader tone="subtle" numeric>Enterprise Value</ColumnHeader>
-                <ColumnHeader tone="subtle" numeric>Equity Value</ColumnHeader>
+                <ColumnHeader tone="subtle">Valuation Summary</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark label="Approaches">Enterprise Value</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark>Equity Value</ColumnHeader>
                 <GridColumnDivider type="pinned" />
-                <ColumnHeader tone="subtle" numeric>Waterfall</ColumnHeader>
-                <ColumnHeader tone="subtle" numeric>OPM</ColumnHeader>
-                <ColumnHeader tone="subtle">{''}</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark="series-1" label="Allocation Scenarios">Waterfall</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark="series-1">OPM</ColumnHeader>
+                <AddColumn label="Add Allocation Scenario" onClick={openMenu} open={menuOpen} popup="menu" />
               </>
             }
           >
@@ -113,21 +104,13 @@ export function Summary({ state, params }: ScreenProps) {
             label="Equity allocation"
             columns={['minmax(max-content, 2fr)', 'auto', V, V, V]}
             style={{ width: '60%' }}
-            groupHead={
+            head={
               <>
                 <ColumnHeader tone="subtle">Equity Allocation</ColumnHeader>
                 <GridColumnDivider type="pinned" />
-                <ColumnGroupHeader span={2} styleVariant="emphasis">Allocation Scenarios</ColumnGroupHeader>
-                <ColumnGroupHeader span={1}>Weighted</ColumnGroupHeader>
-              </>
-            }
-            head={
-              <>
-                <ColumnHeader tone="subtle">{''}</ColumnHeader>
-                <GridColumnDivider type="pinned" />
-                <ColumnHeader tone="subtle" numeric>Waterfall</ColumnHeader>
-                <ColumnHeader tone="subtle" numeric>OPM</ColumnHeader>
-                <ColumnHeader tone="subtle" numeric>Weighted Value</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark="series-1" label="Allocation Scenarios">Waterfall</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark="series-1">OPM</ColumnHeader>
+                <ColumnHeader tone="subtle" numeric mark="positive" label="Weighted">Weighted Value</ColumnHeader>
               </>
             }
           >
