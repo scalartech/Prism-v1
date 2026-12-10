@@ -8,7 +8,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Button, Card, DataGrid, EmptyState, GridColumnDivider, ColumnHeader,
+  Button, Card, ContextMenu, DataGrid, MenuItem, SplitButton, EmptyState, GridColumnDivider, ColumnHeader,
   GridValueCell, Icon, Row, RowLabelCell, icons, space, type RowLabelType, type ValueKind,
 } from '@scalar/design-system';
 import type { ScreenProps } from '../../types.js';
@@ -21,7 +21,6 @@ import { ConnectionBanner } from '../../shell/ConnectionBanner.js';
 import { useBackendValuation } from '../../data/useBackendValuation.js';
 import { useValuationContext } from '../../domain/context.js';
 import { WeightingPanel } from './WeightingPanel.js';
-import { AddColumn } from '../../shell/AddColumn.js';
 import { useMoney } from '../../shell/displayUnit.js';
 
 function Empty({ title, body, action, onAction }: { title: string; body: string; action: string; onAction: () => void }) {
@@ -46,6 +45,7 @@ export function Summary({ state, params }: ScreenProps) {
   const company = companyById(params.companyId);
   const v = useValuationContext(company);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
   // Money follows the Currency Selector; per-share rows convert only.
   const money = useMoney();
   const m = (label: string, t: string | undefined) => (t === undefined ? t : /per share/i.test(label) ? money.price(t) : money.amount(t));
@@ -67,7 +67,30 @@ export function Summary({ state, params }: ScreenProps) {
   );
 
   return (
-    <ValuationsLayout company={company} tab="summary" approachMenuOpen={menuOpen} onApproachMenuChange={setMenuOpen}>
+    <ValuationsLayout
+      company={company}
+      tab="summary"
+      approachMenuOpen={menuOpen}
+      onApproachMenuChange={setMenuOpen}
+      toolbarAdd={(
+        <SplitButton
+          variant="secondary"
+          size="xs"
+          leadingIcon={<Icon size="s" tone="inherit"><icons.Add /></Icon>}
+          onClick={openMenu}
+          menuOpen={addMenuOpen}
+          menuLabel="More ways to add"
+          onMenuToggle={() => setAddMenuOpen((o) => !o)}
+          menu={addMenuOpen && (
+            <ContextMenu label="Add to the valuation">
+              <MenuItem onClick={() => { setAddMenuOpen(false); openMenu(); }}>Add approach</MenuItem>
+            </ContextMenu>
+          )}
+        >
+          Add Allocation Scenario
+        </SplitButton>
+      )}
+    >
       {(fromBackend || bv.error?.kind === 'unavailable') && <ConnectionBanner hasData={fromBackend} />}
       {!populated && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: space['2xl'], paddingTop: space.xl }}>
@@ -80,8 +103,8 @@ export function Summary({ state, params }: ScreenProps) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: space.xl }}>
           <DataGrid entry
             label="Valuation summary"
-            columns={['minmax(max-content, 2fr)', V, V, 'auto', V, V, 'max-content']}
-            style={{ width: '80%' }}
+            columns={['minmax(max-content, 2fr)', V, V, 'auto', V, V]}
+            style={{ width: '70%' }}
             head={
               <>
                 <ColumnHeader tone="subtle">Valuation Summary</ColumnHeader>
@@ -90,14 +113,12 @@ export function Summary({ state, params }: ScreenProps) {
                 <GridColumnDivider type="pinned" />
                 <ColumnHeader tone="subtle" numeric mark="series-1" label="Allocation Scenarios">Waterfall</ColumnHeader>
                 <ColumnHeader tone="subtle" numeric mark="series-1">OPM</ColumnHeader>
-                <AddColumn label="Add Allocation Scenario" onClick={openMenu} open={menuOpen} popup="menu" />
               </>
             }
           >
             {(bv.dto ? approachRowsFromBackend(bv.dto) : approachRowsFor(company, v.valuation)).map((r, i) => row(r.label, r.label, r.type,
               [cell(r.type === 'total' ? 'total' : 'calculated', m(r.label, r.ev), 'ev'), cell(r.type === 'total' ? 'total' : 'calculated', m(r.label, r.equity), 'eq'),
-                cell(r.kind, m(r.label, r.waterfall), 'w'), cell(r.kind, m(r.label, r.opm), 'o'),
-                <GridValueCell key="add" />], 2, i % 2 === 1))}
+                cell(r.kind, m(r.label, r.waterfall), 'w'), cell(r.kind, m(r.label, r.opm), 'o')], 2, i % 2 === 1))}
           </DataGrid>
 
           <DataGrid entry
