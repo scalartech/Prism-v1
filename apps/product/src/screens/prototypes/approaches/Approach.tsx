@@ -124,8 +124,7 @@ function SpecifiedShareValue({ company }: { company: Company }) {
   const securities = securitiesFor(company, capTable.scenario);
   const ed = useEditor<Record<string, number | undefined>>(() => ({}), { readOnly });
   return (
-    <ApproachFrame company={company} tab="specified-share-value" ed={ed}>
-      <Text step="m">{`The analyst specifies a price per share for each series of ${capTable.name}. Share counts come from that Cap Table version.`}</Text>
+    <ApproachFrame company={company} tab="specified-share-value" ed={ed} bare>
       <DataGrid entry
         label="Specified share values"
         style={{ width: '70%' }}
