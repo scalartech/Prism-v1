@@ -8,7 +8,7 @@
  */
 import { useCallback, useState } from 'react';
 import {
-  Banner, ContextMenu, DataGrid, Icon, MenuItem, SplitButton, Text, ColumnHeader, GridValueCell, Row, RowLabelCell, Switch, icons,
+  Banner, ContextMenu, DataGrid, Icon, MenuItem, SplitButton, ColumnHeader, GridValueCell, Row, RowLabelCell, Switch, icons,
   type RowLabelType, type ValueKind,
 } from '@scalar/design-system';
 import type { ScreenProps } from '../../types.js';
@@ -127,11 +127,6 @@ export function Breakpoints({ state, params }: ScreenProps) {
         </>
       )}
     >
-      <Text step="s" tone="secondary">
-        {useCustom
-          ? `Waterfall uses these custom breakpoints for ${capTable.name}.`
-          : `Waterfall uses the breakpoints calculated from ${capTable.name}.`}
-      </Text>
       {ed.showErrors && <Banner tone="negative" title="To save, enter breakpoints in ascending order." issues={ed.issues} />}
 
       <DataGrid entry
